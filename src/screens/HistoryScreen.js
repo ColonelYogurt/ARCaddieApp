@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, SafeAreaView, Alert, RefreshControl } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { PiCalendar, PiGolf, PiUsers, PiTrash, PiEye } from 'react-icons/pi';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { theme } from '../theme/theme';
 import { loadScorecards, deleteScorecard } from '../storage/scorecards';
 
@@ -120,7 +120,7 @@ export default function HistoryScreen({ navigation }) {
 
           {scorecards.length === 0 ? (
             <View style={styles.emptyContainer}>
-              <PiGolf size={64} color={theme.colors.muted} style={styles.emptyIcon} />
+              <MaterialCommunityIcons name="golf" size={64} color={theme.colors.muted} style={styles.emptyIcon} />
               <Text style={styles.emptyTitle}>No Rounds Yet</Text>
               <Text style={styles.emptySubtitle}>
                 Start your first round to see your history here
@@ -130,7 +130,7 @@ export default function HistoryScreen({ navigation }) {
                 onPress={() => navigation.navigate('NewGameSetup')}
               >
                 <LinearGradient colors={theme.gradients.primary} style={styles.startRoundGradient}>
-                  <PiGolf size={20} color="#FFFFFF" style={styles.startRoundIcon} />
+                  <MaterialCommunityIcons name="golf" size={20} color="#FFFFFF" style={styles.startRoundIcon} />
                   <Text style={styles.startRoundText}>Start New Round</Text>
                 </LinearGradient>
               </TouchableOpacity>
@@ -145,7 +145,7 @@ export default function HistoryScreen({ navigation }) {
                       <View style={styles.scorecardInfo}>
                         <Text style={styles.courseName}>{scorecard.courseName}</Text>
                         <View style={styles.dateTimeRow}>
-                          <PiCalendar size={14} color={theme.colors.muted} style={styles.dateIcon} />
+                          <MaterialCommunityIcons name="calendar" size={14} color={theme.colors.muted} style={styles.dateIcon} />
                           <Text style={styles.dateText}>
                             {formatDate(scorecard.date)} at {formatTime(scorecard.date)}
                           </Text>
@@ -156,13 +156,13 @@ export default function HistoryScreen({ navigation }) {
                           style={styles.actionButton}
                           onPress={() => navigation.navigate('Scorecard', { id: scorecard.id })}
                         >
-                          <PiEye size={20} color={theme.colors.brand} />
+                          <MaterialCommunityIcons name="eye" size={20} color={theme.colors.brand} />
                         </TouchableOpacity>
                         <TouchableOpacity
                           style={styles.actionButton}
                           onPress={() => handleDeleteScorecard(scorecard.id, scorecard.courseName)}
                         >
-                          <PiTrash size={20} color="#F44336" />
+                          <MaterialCommunityIcons name="trash-can" size={20} color="#F44336" />
                         </TouchableOpacity>
                       </View>
                     </View>
@@ -170,12 +170,12 @@ export default function HistoryScreen({ navigation }) {
                     {/* Stats */}
                     <View style={styles.scorecardStats}>
                       <View style={styles.statItem}>
-                        <PiGolf size={16} color={theme.colors.brand} style={styles.statIcon} />
+                        <MaterialCommunityIcons name="golf" size={16} color={theme.colors.brand} style={styles.statIcon} />
                         <Text style={styles.statLabel}>Holes</Text>
                         <Text style={styles.statValue}>{scorecard.numberOfHoles}</Text>
                       </View>
                       <View style={styles.statItem}>
-                        <PiUsers size={16} color={theme.colors.brand} style={styles.statIcon} />
+                        <MaterialCommunityIcons name="account-group" size={16} color={theme.colors.brand} style={styles.statIcon} />
                         <Text style={styles.statLabel}>Players</Text>
                         <Text style={styles.statValue}>{scorecard.players?.length || 0}</Text>
                       </View>

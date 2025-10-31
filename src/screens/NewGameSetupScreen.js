@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, SafeAreaView, TextInput, Alert } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { PiGolf, PiUsers, PiMapPin, PiCheck } from 'react-icons/pi';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { theme } from '../theme/theme';
 
 export default function NewGameSetupScreen({ navigation }) {
@@ -59,7 +59,7 @@ export default function NewGameSetupScreen({ navigation }) {
             <LinearGradient colors={theme.gradients.card} style={styles.card}>
               <View style={styles.inputGroup}>
                 <View style={styles.inputLabel}>
-                  <PiMapPin size={20} color={theme.colors.brand} style={styles.inputIcon} />
+                  <MaterialCommunityIcons name="map-marker" size={20} color={theme.colors.brand} style={styles.inputIcon} />
                   <Text style={styles.labelText}>Course Name</Text>
                 </View>
                 <TextInput
@@ -73,7 +73,7 @@ export default function NewGameSetupScreen({ navigation }) {
 
               <View style={styles.inputGroup}>
                 <View style={styles.inputLabel}>
-                  <PiGolf size={20} color={theme.colors.brand} style={styles.inputIcon} />
+                  <MaterialCommunityIcons name="golf" size={20} color={theme.colors.brand} style={styles.inputIcon} />
                   <Text style={styles.labelText}>Number of Holes</Text>
                 </View>
                 <View style={styles.holeOptions}>
@@ -106,7 +106,7 @@ export default function NewGameSetupScreen({ navigation }) {
               {players.map((player, index) => (
                 <View key={index} style={styles.playerRow}>
                   <View style={styles.playerInfo}>
-                    <PiUsers size={16} color={theme.colors.brand} style={styles.playerIcon} />
+                    <MaterialCommunityIcons name="account" size={16} color={theme.colors.brand} style={styles.playerIcon} />
                     <TextInput
                       style={styles.playerInput}
                       value={player}
@@ -141,7 +141,7 @@ export default function NewGameSetupScreen({ navigation }) {
                     onSubmitEditing={addPlayer}
                   />
                   <TouchableOpacity style={styles.addButton} onPress={addPlayer}>
-                    <PiCheck size={16} color="#FFFFFF" />
+                    <MaterialCommunityIcons name="check" size={16} color="#FFFFFF" />
                   </TouchableOpacity>
                 </View>
               )}
@@ -151,7 +151,7 @@ export default function NewGameSetupScreen({ navigation }) {
           {/* Start Game Button */}
           <TouchableOpacity style={styles.startButton} onPress={startGame}>
             <LinearGradient colors={theme.gradients.primary} style={styles.startButtonGradient}>
-              <PiGolf size={24} color="#FFFFFF" style={styles.startButtonIcon} />
+              <MaterialCommunityIcons name="golf" size={24} color="#FFFFFF" style={styles.startButtonIcon} />
               <Text style={styles.startButtonText}>Start Game</Text>
             </LinearGradient>
           </TouchableOpacity>

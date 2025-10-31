@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, SafeAreaView } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { PiGolf, PiChartBar, PiMapPin, PiTrophy, PiTarget } from 'react-icons/pi';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { theme } from '../theme/theme';
 import { loadScorecards } from '../storage/scorecards';
 
@@ -89,7 +89,7 @@ export default function HomeScreen({ navigation }) {
             onPress={() => navigation.navigate('NewGameSetup')}
           >
             <LinearGradient colors={theme.gradients.primary} style={styles.startGameGradient}>
-              <PiGolf size={24} color="#FFFFFF" style={styles.startGameIcon} />
+              <MaterialCommunityIcons name="golf" size={24} color="#FFFFFF" style={styles.startGameIcon} />
               <Text style={styles.startGameText}>Start New Game</Text>
             </LinearGradient>
           </TouchableOpacity>
@@ -114,7 +114,7 @@ export default function HomeScreen({ navigation }) {
                       activeOpacity={0.7}
                       onPress={() => navigation.navigate('Scorecard', { id: recentGame.id })}
                     >
-                      <PiChartBar size={20} color={theme.colors.brand} style={styles.dataButtonIcon} />
+                      <MaterialCommunityIcons name="chart-bar" size={20} color={theme.colors.brand} style={styles.dataButtonIcon} />
                       <Text style={styles.dataButtonText}>View Scorecard</Text>
                     </TouchableOpacity>
                     <TouchableOpacity 
@@ -122,7 +122,7 @@ export default function HomeScreen({ navigation }) {
                       activeOpacity={0.7}
                       onPress={() => navigation.navigate('History')}
                     >
-                      <PiMapPin size={20} color={theme.colors.brand} style={styles.dataButtonIcon} />
+                      <MaterialCommunityIcons name="map-marker" size={20} color={theme.colors.brand} style={styles.dataButtonIcon} />
                       <Text style={styles.dataButtonText}>View History</Text>
                     </TouchableOpacity>
                   </View>
@@ -142,14 +142,14 @@ export default function HomeScreen({ navigation }) {
             <View style={styles.tournamentButtons}>
               <TouchableOpacity style={styles.tournamentButton} activeOpacity={0.8}>
                 <LinearGradient colors={theme.gradients.card} style={styles.tournamentGradient}>
-                  <PiTrophy size={20} color={theme.colors.brand} style={styles.tournamentIcon} />
+                  <MaterialCommunityIcons name="trophy" size={20} color={theme.colors.brand} style={styles.tournamentIcon} />
                   <Text style={styles.tournamentText}>Host Tournament</Text>
                 </LinearGradient>
               </TouchableOpacity>
               
               <TouchableOpacity style={styles.tournamentButton} activeOpacity={0.8}>
                 <LinearGradient colors={theme.gradients.card} style={styles.tournamentGradient}>
-                  <PiTarget size={20} color={theme.colors.brand} style={styles.tournamentIcon} />
+                  <MaterialCommunityIcons name="target" size={20} color={theme.colors.brand} style={styles.tournamentIcon} />
                   <Text style={styles.tournamentText}>Join Tournament</Text>
                 </LinearGradient>
               </TouchableOpacity>

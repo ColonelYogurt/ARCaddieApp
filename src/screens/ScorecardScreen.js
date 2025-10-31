@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, ScrollView, StyleSheet, SafeAreaView, TouchableOpacity } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { PiBird, PiFlag, PiPlus, PiMinus, PiUsers, PiGolf } from 'react-icons/pi';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { theme } from '../theme/theme';
 import { loadScorecards } from '../storage/scorecards';
 
@@ -128,11 +128,11 @@ export default function ScorecardScreen({ route }) {
 	};
 
 	const getScoreSymbol = (score, par) => {
-		if (score === par - 2) return <PiGolf size={16} color="#2196F3" />; // Eagle (using golf icon)
-		if (score === par - 1) return <PiBird size={16} color="#4CAF50" />; // Birdie
-		if (score === par) return <PiFlag size={16} color={theme.colors.text} />; // Par
-		if (score === par + 1) return <PiPlus size={16} color="#FF9800" />; // Bogey
-		if (score === par + 2) return <PiPlus size={16} color="#F44336" />; // Double bogey
+    if (score === par - 2) return <MaterialCommunityIcons name="golf" size={16} color="#2196F3" />; // Eagle
+    if (score === par - 1) return <MaterialCommunityIcons name="bird" size={16} color="#4CAF50" />; // Birdie
+    if (score === par) return <MaterialCommunityIcons name="flag" size={16} color={theme.colors.text} />; // Par
+    if (score === par + 1) return <MaterialCommunityIcons name="plus" size={16} color="#FF9800" />; // Bogey
+    if (score === par + 2) return <MaterialCommunityIcons name="plus" size={16} color="#F44336" />; // Double bogey
 		return null;
 	};
 
@@ -184,8 +184,8 @@ export default function ScorecardScreen({ route }) {
 						<Text style={styles.courseName}>{card.courseName}</Text>
 						<Text style={styles.date}>{card.date}</Text>
 						{isMultiPlayer && (
-							<Text style={styles.playerCount}>
-								<PiUsers size={16} color={theme.colors.muted} style={styles.playerCountIcon} />
+                            <Text style={styles.playerCount}>
+                                <MaterialCommunityIcons name="account-group" size={16} color={theme.colors.muted} style={styles.playerCountIcon} />
 								{card.players.length} Players
 							</Text>
 						)}

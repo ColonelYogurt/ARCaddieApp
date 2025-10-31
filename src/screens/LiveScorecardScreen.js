@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, SafeAreaView, Alert } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { PiMinus, PiPlus, PiCheck, PiArrowLeft, PiFlag } from 'react-icons/pi';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { theme } from '../theme/theme';
 import { saveCompletedRound } from '../storage/scorecards';
 
@@ -147,7 +147,7 @@ export default function LiveScorecardScreen({ navigation, route }) {
           {/* Header */}
           <View style={styles.header}>
             <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
-              <PiArrowLeft size={24} color={theme.colors.text} />
+              <MaterialCommunityIcons name="arrow-left" size={24} color={theme.colors.text} />
             </TouchableOpacity>
             <View style={styles.headerInfo}>
               <Text style={styles.courseName}>{gameData.courseName}</Text>
@@ -179,7 +179,7 @@ export default function LiveScorecardScreen({ navigation, route }) {
                         style={styles.scoreButton}
                         onPress={() => adjustScore(player, -1)}
                       >
-                        <PiMinus size={20} color={theme.colors.text} />
+                        <MaterialCommunityIcons name="minus" size={20} color={theme.colors.text} />
                       </TouchableOpacity>
                       
                       <View style={styles.scoreDisplay}>
@@ -192,7 +192,7 @@ export default function LiveScorecardScreen({ navigation, route }) {
                         style={styles.scoreButton}
                         onPress={() => adjustScore(player, 1)}
                       >
-                        <PiPlus size={20} color={theme.colors.text} />
+                        <MaterialCommunityIcons name="plus" size={20} color={theme.colors.text} />
                       </TouchableOpacity>
                     </View>
                   </View>
@@ -246,7 +246,7 @@ export default function LiveScorecardScreen({ navigation, route }) {
             
             <TouchableOpacity style={styles.navButton} onPress={nextHole}>
               <LinearGradient colors={theme.gradients.primary} style={styles.navButtonGradient}>
-                <PiCheck size={20} color="#FFFFFF" style={styles.nextButtonIcon} />
+                <MaterialCommunityIcons name="check" size={20} color="#FFFFFF" style={styles.nextButtonIcon} />
                 <Text style={styles.nextButtonText}>
                   {currentHole === gameData.numberOfHoles ? 'Finish Round' : 'Next Hole'}
                 </Text>

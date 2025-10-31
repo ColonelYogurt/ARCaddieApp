@@ -1,11 +1,13 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useAuth } from '../context/AuthContext';
 import { theme } from '../theme/theme';
 
 export default function AccountScreen() {
   const { logout } = useAuth();
+  const navigation = useNavigation();
 
   const handleLogout = () => {
     Alert.alert(
@@ -25,6 +27,7 @@ export default function AccountScreen() {
     { title: 'Privacy & Security', icon: '🔒', onPress: () => Alert.alert('Coming Soon', 'Privacy settings will be available soon') },
     { title: 'Help & Support', icon: '❓', onPress: () => Alert.alert('Coming Soon', 'Help center will be available soon') },
     { title: 'About', icon: 'ℹ️', onPress: () => Alert.alert('About', 'Vynce Golf App v1.0.0\nBuilt with React Native & Expo') },
+    { title: 'Import from Device (HTTP)', icon: '⬇️', onPress: () => navigation.navigate('ImportFromDevice') },
   ];
 
   return (
